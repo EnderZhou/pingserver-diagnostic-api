@@ -1,5 +1,7 @@
 # PingServer Diagnostic API
 
+[![Tests](https://github.com/EnderZhou/pingserver-diagnostic-api/actions/workflows/test.yml/badge.svg)](https://github.com/EnderZhou/pingserver-diagnostic-api/actions/workflows/test.yml)
+
 [简体中文](README.md) | English
 
 PingServer is a lightweight HTTP API for on-demand ICMP diagnostics in private networks, automation workflows, and AI agents.

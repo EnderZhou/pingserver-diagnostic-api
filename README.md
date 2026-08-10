@@ -1,5 +1,7 @@
 # PingServer Diagnostic API
 
+[![Tests](https://github.com/EnderZhou/pingserver-diagnostic-api/actions/workflows/test.yml/badge.svg)](https://github.com/EnderZhou/pingserver-diagnostic-api/actions/workflows/test.yml)
+
 [English](README.en.md) | 简体中文
 
 一个适合企业内网、自动化工作流和 AI Agent 调用的轻量级 HTTP Ping 诊断服务。

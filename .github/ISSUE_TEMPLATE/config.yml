@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Questions and discussions
+    url: https://github.com/EnderZhou/pingserver-diagnostic-api/discussions
+    about: 使用问题、部署经验和方案讨论请使用 GitHub Discussions。
+  - name: Private security report
+    url: https://github.com/EnderZhou/pingserver-diagnostic-api/security/advisories/new
+    about: 安全漏洞请使用私密漏洞报告，不要公开利用细节。
