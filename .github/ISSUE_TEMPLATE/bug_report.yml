@@ -1,0 +1,57 @@
+name: Bug report
+description: 报告可复现的程序错误
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请勿提交真实内网地址、主机名、密钥或未脱敏日志。安全漏洞请使用私密漏洞报告。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？期望行为是什么？
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PingServer 版本或提交
+      placeholder: v1.0.0 或 commit SHA
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: 运行方式
+      options:
+        - Windows EXE
+        - Python on Windows
+        - Python on Linux
+        - Python on macOS
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 使用 RFC 5737 地址或其他脱敏值描述最小复现步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志或返回
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交确认
+      options:
+        - label: 我已删除真实 IP、主机名、密钥和组织信息。
+          required: true
+        - label: 这不是需要私下报告的安全漏洞。
+          required: true

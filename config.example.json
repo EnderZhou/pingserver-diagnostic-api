@@ -1,0 +1,31 @@
+{
+  "host": "127.0.0.1",
+  "port": 5555,
+  "log_file": "ping_server.log",
+  "log_level": "INFO",
+  "base_server_name": "PingServer",
+  "log_max_bytes": 5242880,
+  "log_backup_count": 3,
+  "max_ping_count": 10,
+  "ping_timeout_ms": 1000,
+  "max_concurrent_requests": 10,
+  "rate_limit_per_minute": 60,
+  "neighbor_check_enabled": true,
+  "neighbor_scan_prefix_length": 24,
+  "neighbor_scan_max_attempts": 100,
+  "neighbor_scan_max_workers": 20,
+  "neighbor_scan_success_target": 3,
+  "neighbor_scan_ping_timeout_ms": 800,
+  "neighbor_scan_deadline_seconds": 5,
+  "neighbor_scan_completion_grace_ms": 50,
+  "neighbor_scan_cache_seconds": 30,
+  "neighbor_scan_max_concurrent_scans": 1,
+  "neighbor_reference_ips": [],
+  "api_key": "",
+  "allowed_target_cidrs": [
+    "192.0.2.0/24",
+    "198.51.100.0/24",
+    "203.0.113.0/24",
+    "2001:db8::/32"
+  ]
+}
