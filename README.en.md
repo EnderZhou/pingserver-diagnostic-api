@@ -1,51 +1,11 @@
-# PingServer Diagnostic API
+# PingServer V2 · Site connectivity diagnostics
 
-[![Tests](https://github.com/EnderZhou/pingserver-diagnostic-api/actions/workflows/test.yml/badge.svg)](https://github.com/EnderZhou/pingserver-diagnostic-api/actions/workflows/test.yml)
+EnderZhou · Apache-2.0 · Python 3.9+ standard library
 
-[简体中文](README.md) | English
+Run `python -m pingserver_v2.cli fixture healthy` offline or `python -m pingserver_v2.cli serve` for the Chinese console at http://127.0.0.1:8765/. Run `python -m unittest discover -v` for offline tests.
 
-PingServer is a lightweight HTTP API for on-demand ICMP diagnostics in private networks, automation workflows, and AI agents.
+POST /ping was removed. POST JSON to /api/v1/diagnose with a fixture name or an authorized HTTP(S) URL in the url field. All DNS answers must pass policy before a single pinned connection. TLS and Host use the original domain. Redirects are never followed. The optional echo stage cannot establish website failure on its own.
 
-Its distinguishing feature is bounded neighbor evidence: when an IPv4 target is unreachable, PingServer progressively probes a limited number of addresses in the same subnet. It stops submitting new probes after finding a configurable number of reachable references. This helps distinguish a target-specific failure from broader loss of connectivity without scanning the entire subnet.
+Set --config before the subcommand. See config.example.json. Defaults deny live targets. LAN access requires explicit local authorization and an approved private subnet. Only cached neighbors are available. V2.0 intentionally disables active_icmp. After authorization, requests return ACTIVE_DISABLED for up to 32 addresses and TARGET_LIMIT above that. Offline tests do not verify live sites, real neighbor tables or cross-platform network behavior. No automatic fallback, monitoring or inventory.
 
-## Highlights
-
-- Stable `POST /ping` JSON API.
-- IPv4 and IPv6 target validation; hostnames are intentionally rejected.
-- Bounded, progressive IPv4 neighbor checks only after target failure.
-- CIDR allowlist, optional API key, per-source rate limiting, concurrency limits, caching, and rotating logs.
-- Windows and Linux ping-output parsing.
-- PyInstaller support for a single-file Windows executable.
-- Tests use mocks and do not probe real networks.
-
-## Safe quick start
-
-Python 3.9+ is required.
-
-```bash
-python -m venv .venv
-# Activate the virtual environment for your platform.
-python -m pip install -r requirements.txt
-cp config.example.json config.json
-python ping_server.py
-```
-
-The example binds to `127.0.0.1` and permits only RFC 5737 and RFC 3849 documentation networks. Replace `allowed_target_cidrs` with the smallest network ranges you are authorized to test. Configure a strong API key before binding to a non-loopback interface.
-
-```bash
-curl -X POST http://127.0.0.1:5555/ping \
-  -H 'Content-Type: application/json' \
-  -d '{"ip":"192.0.2.10","count":4}'
-```
-
-See the [Chinese README](README.md) for full configuration, response examples, Windows build instructions, and diagnostic interpretation.
-
-## Contributing and support
-
-Use GitHub Issues for actionable bugs, Discussions for questions and design ideas, and pull requests for reviewed changes. Read [CONTRIBUTING.md](CONTRIBUTING.md) and report vulnerabilities according to [SECURITY.md](SECURITY.md).
-
-Maintainer: [EnderZhou](https://github.com/EnderZhou). Public project email: [job@aroc.fun](mailto:job@aroc.fun). Please prefer GitHub private vulnerability reporting for security issues.
-
-## License
-
-Apache License 2.0. See [LICENSE](LICENSE).
+Run `python -m pingserver_v2.cli mcp` for JSON-RPC over stdio. Import the optional site-connectivity-diagnostician ZIP from Releases or build it with python package_skill.py. The Skill ZIP includes standalone offline reports. Keep the service local. A non-loopback bind requires PING_API_KEY and disables LAN access. Never expose this HTTP server directly to the Internet.

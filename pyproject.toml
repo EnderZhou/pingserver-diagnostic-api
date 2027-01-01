@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pingserver-diagnostic-api"
+version = "2.0.0"
+requires-python = ">=3.9"
+authors = [{name="EnderZhou"}]
+description = "Policy-gated site diagnostics and offline fixtures"
+readme = "README.md"
+license = {file="LICENSE"}
+dependencies = []
+
+[project.scripts]
+pingserver = "pingserver_v2.cli:main"
+
+[tool.setuptools]
+packages = ["pingserver_v2","pingserver_v2.web"]
+package-dir = {"pingserver_v2.web"="web"}
+license-files = ["LICENSE","NOTICE"]
+
+[tool.setuptools.package-data]
+"pingserver_v2.web" = ["*.html","*.css","*.js"]

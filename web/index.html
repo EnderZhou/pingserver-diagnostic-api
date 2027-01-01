@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>站点连通性诊断助手</title><link rel="stylesheet" href="/assets/style.css">
+<header><div><svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#49e6bf"/><path d="M5 21H13L17 10L23 30L27 18H35" fill="none" stroke="#071922" stroke-width="3"/></svg><strong>PingServer</strong><small>V2.0</small><span>站点连通性诊断助手</span><i></i><b id="badge"></b><button id="theme">切换主题</button></div></header>
+<main><nav><button id="a">Mode A · 单站连通性瀑布诊断</button><button id="b">Mode B · 受控内网邻居排查（默认关闭）</button></nav>
+<section class="row"><select id="scene" aria-label="场景"></select><input id="target" aria-label="目标"><label id="consent"><input type="checkbox" id="agree"> 已获授权</label><input id="key" type="password" placeholder="API Key" hidden><button id="run">运行诊断 →</button></section>
+<div id="guard"></div>
+<section id="panel"><div class="row"><h2 id="title"></h2><i></i><button id="json">预览 JSON</button><button id="md">预览 Markdown</button></div>
+<div id="chart"></div></section>
+<section id="details"></section>
+<footer>PingServer  /  EnderZhou　 ·　 单次诊断　 ·　 不跟随重定向　 ·　 报告自动脱敏</footer>
+<dialog><div class="row"><button id="save">下载报告</button><button id="close">关闭</button></div><pre></pre></dialog></main>
+<script src="/assets/app.js"></script></html>

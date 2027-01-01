@@ -29,5 +29,5 @@ body:
       options:
         - label: 该建议不会引入无边界扫描或绕过访问控制。
           required: true
-        - label: 我已说明对旧版五字段响应的影响。
+        - label: 我已说明对V2 结构化响应的影响。
           required: true

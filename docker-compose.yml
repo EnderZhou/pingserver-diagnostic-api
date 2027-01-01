@@ -1,0 +1,9 @@
+services:
+  diagnostic:
+    build: .
+    environment:
+      PING_API_KEY: ${PING_API_KEY:?required}
+    ports: ["127.0.0.1:8765:8765"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

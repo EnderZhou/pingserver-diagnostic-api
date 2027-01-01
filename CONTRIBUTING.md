@@ -16,7 +16,7 @@
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
+# V2 运行及测试仅需标准库
 Copy-Item config.example.json config.json
 ```
 
@@ -34,7 +34,7 @@ python -m unittest -v
 1. 从 `main` 创建范围明确的分支。
 2. 每个 PR 只解决一个主要问题。
 3. 为行为变化增加或更新自动化测试。
-4. 保持旧版五字段响应兼容；如果无法兼容，必须在 PR 中说明迁移方式。
+4. 保持V2 结构化响应兼容；如果无法兼容，必须在 PR 中说明迁移方式。
 5. 更新相关 README、配置示例、Roadmap 或 Changelog。
 6. 确认没有提交 `config.json`、日志、构建产物或敏感数据。
 7. 运行测试并在 PR 模板中记录结果。
