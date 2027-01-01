@@ -19,7 +19,7 @@ body:
     id: version
     attributes:
       label: PingServer 版本或提交
-      placeholder: v1.0.0 或 commit SHA
+      placeholder: v2.0.0 或 commit SHA
     validations:
       required: true
   - type: dropdown
@@ -27,7 +27,7 @@ body:
     attributes:
       label: 运行方式
       options:
-        - Windows EXE
+        - Docker
         - Python on Windows
         - Python on Linux
         - Python on macOS

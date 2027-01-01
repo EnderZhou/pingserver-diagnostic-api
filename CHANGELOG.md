@@ -1,22 +1,17 @@
-# Changelog
+# 2.0.0 · 2027-01-01 · 待发布
 
-本项目使用语义化版本思路记录公开版本的重要变化。
+基于 523f8ca 重写。移除 Flask 运行依赖与旧路由，加入分阶段诊断、只读邻居缓存、离线演示、Web、MCP 与可选 Skill。主动内网回显未提供。
 
-## [Unreleased]
+### 邻居报告格式
 
-### Added
+只读邻居证据从 addresses 变更为 neighbors 结构化数组，Web 与 Markdown 按序号分行。离线样例展示虚拟角色和状态。active_icmp 仍禁用，测试未执行真实扫描。
 
-- 脱敏的 GitHub 开源仓库结构。
-- 安全默认配置、贡献指南、安全策略和 Issue/PR 模板。
-- Windows 和 Linux GitHub Actions 测试工作流。
+## V1 → V2 迁移
 
-## [1.0.0] - 2026-08-10
-
-### Added
-
-- `POST /ping` 兼容接口。
-- IPv4/IPv6 目标 Ping。
-- IPv4 目标不可达后的有边界同网段参考检查。
-- CIDR 白名单、可选 API Key、来源限流和并发控制。
-- 扫描结果缓存和轮转日志。
-- PyInstaller Windows 单文件构建配置。
+| V1 | V2.0 |
+|---|---|
+| POST /ping，ip 与 count | POST /api/v1/diagnose，url 为已授权完整 URL，旧路由返回 404 |
+| 依赖 ping 回显 | DNS、TCP、TLS、HTTP 阶段证据，可选一次 ICMP 旁证 |
+| 旧响应字段 | schema_version、request_id、summary、stages、limits |
+| 旧密钥或 Bearer | PING_API_KEY 环境变量，HTTP 请求使用 X-API-Key |
+| 无独立内网缓存模式 | POST /api/v1/lan-neighbors，需另行授权，仅限本机只读 |

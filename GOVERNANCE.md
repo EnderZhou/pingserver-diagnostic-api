@@ -24,4 +24,4 @@ PingServer 采用轻量维护者治理模式。
 - 公开版本应通过自动化测试。
 - 行为变化应记录在 Changelog。
 - 不兼容变化应提高主版本号并提供迁移说明。
-- Windows EXE 应由可审计的 GitHub Actions 工作流从对应标签构建。
+- V2.0 不分发 Windows EXE。若恢复发布，EXE 应由可审计的 GitHub Actions 工作流从对应标签构建。

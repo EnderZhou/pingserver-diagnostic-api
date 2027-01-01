@@ -1,29 +1,10 @@
-# Runtime configuration and secrets
-config.json
-.env
-.env.*
-!.env.example
-
-# Runtime logs
-*.log
-*.log.*
-
-# Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.coverage
-htmlcov/
+*.log
+.env*
+config.json
 .venv/
-venv/
-
-# PyInstaller
 build/
 dist/
-*.spec.bak
-
-# Editors and operating systems
-.idea/
-.vscode/
-.DS_Store
-Thumbs.db
+*.egg-info/
+/skill/*.zip

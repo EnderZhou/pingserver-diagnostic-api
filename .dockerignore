@@ -1,0 +1,7 @@
+*
+!pingserver_v2
+!pingserver_v2/*.py
+!web
+!web/*
+!LICENSE
+!NOTICE
